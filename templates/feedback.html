@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h2>We Value Your Feedback</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label for="content">Your Comments</label>
+            <textarea name="content" class="form-control" id="content" rows="5" required
+                placeholder="Tell us what you think..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Submit Feedback</button>
+    </form>
+</div>
+{% endblock %}

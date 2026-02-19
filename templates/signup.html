@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Sign Up</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" name="username" class="form-control" id="username" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" name="email" class="form-control" id="email" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" name="password" class="form-control" id="password" required>
+        </div>
+        <button type="submit" class="btn-cyber" style="width: 100%;">INITIALIZE SESSION</button>
+    </form>
+    <p style="margin-top: 1rem; text-align: center; color: #94a3b8;">
+        Already have an account? <a href="{{ url_for('login') }}" style="color: var(--accent-color);">Login</a>
+    </p>
+</div>
+{% endblock %}

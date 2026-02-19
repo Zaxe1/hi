@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 1000px; margin: 0 auto; margin-top: 4rem;">
+    <h1
+        style="font-family: var(--font-cyber); margin-bottom: 3rem; color: var(--accent-color); text-transform: uppercase; letter-spacing: 5px;">
+        COMMAND_LOG: MY_DEPLOYS</h1>
+
+    {% if orders %}
+    <div style="display: grid; gap: 2.5rem;">
+        {% for order in orders %}
+        <div
+            style="background: var(--card-bg); border: 1px solid rgba(252, 238, 10, 0.2); clip-path: polygon(2% 0, 100% 0, 100% 98%, 98% 100%, 0 100%, 0 2%); padding: 2rem;">
+            <div
+                style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; border-bottom: 1px solid rgba(252, 238, 10, 0.1); padding-bottom: 1.5rem;">
+                <div>
+                    <span
+                        style="color: var(--accent-color); font-family: var(--font-cyber); font-size: 0.8rem; letter-spacing: 2px;">DEPLOYMENT_ID:
+                        #{{ order.id }}</span>
+                    <h3 style="margin-top: 0.5rem; font-family: var(--font-cyber); text-transform: uppercase;">{{
+                        order.real_name }}</h3>
+                    <p style="font-size: 0.8rem; color: #94a3b8; font-family: var(--font-cyber);"><i
+                            class="fas fa-calendar-alt"></i> SYNC_TIME: {{ order.created_at.strftime('%Y-%m-%d %H:%M')
+                        }}</p>
+                </div>
+                <div>
+                    {% if order.status == 'Pending' %}
+                    <span
+                        style="background: rgba(245, 158, 11, 0.1); color: #f59e0b; padding: 0.6rem 1.5rem; border: 1px solid #f59e0b; font-family: var(--font-cyber); font-size: 0.8rem; letter-spacing: 1px;">
+                        <i class="fas fa-clock"></i> PENDING_AUTH
+                    </span>
+                    {% elif order.status == 'Accepted' %}
+                    <span
+                        style="background: rgba(34, 197, 94, 0.1); color: #22c55e; padding: 0.6rem 1.5rem; border: 1px solid #22c55e; font-family: var(--font-cyber); font-size: 0.8rem; letter-spacing: 1px;">
+                        <i class="fas fa-check-circle"></i> DEPLOY_SUCCESS
+                    </span>
+                    {% elif order.status == 'Declined' %}
+                    <span
+                        style="background: rgba(239, 68, 68, 0.1); color: #ef4444; padding: 0.6rem 1.5rem; border: 1px solid #ef4444; font-family: var(--font-cyber); font-size: 0.8rem; letter-spacing: 1px;">
+                        <i class="fas fa-times-circle"></i> DEPLOY_ERROR
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem;">
+                <div>
+                    <h4
+                        style="font-family: var(--font-cyber); font-size: 0.8rem; color: #94a3b8; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 1px;">
+                        CARGO_MANIFEST</h4>
+                    <ul style="list-style: none; padding: 0; display: grid; gap: 0.5rem;">
+                        {% for item in order.items %}
+                        <li
+                            style="display: flex; justify-content: space-between; background: rgba(0,0,0,0.3); padding: 0.8rem; border-left: 2px solid var(--accent-color);">
+                            <span style="font-size: 0.9rem;">{{ item.product.name }} (x{{ item.quantity }})</span>
+                            <span style="font-weight: 800; color: var(--accent-color);">${{ item.price * item.quantity
+                                }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    <div
+                        style="margin-top: 1.5rem; padding: 1rem; background: rgba(252, 238, 10, 0.05); text-align: right; border: 1px dashed rgba(252, 238, 10, 0.3);">
+                        <span
+                            style="font-family: var(--font-cyber); font-size: 0.8rem; color: #94a3b8; margin-right: 1rem;">TOTAL_CREDITS:</span>
+                        <span
+                            style="font-family: var(--font-cyber); font-size: 1.5rem; font-weight: 900; color: var(--accent-color); text-shadow: var(--neon-glow);">${{
+                            order.total_price }}</span>
+                    </div>
+                </div>
+
+                <div
+                    style="background: rgba(0, 0, 0, 0.5); padding: 1.5rem; border-left: 2px solid var(--accent-color); border-top: 1px solid rgba(252, 238, 10, 0.1);">
+                    {% if order.status == 'Accepted' %}
+                    <h4
+                        style="color: #22c55e; font-family: var(--font-cyber); font-size: 0.8rem; margin-bottom: 1rem; letter-spacing: 1px;">
+                        <i class="fas fa-truck"></i> DEPLOY_INTEL</h4>
+                    <p style="font-weight: 800; color: white; margin-bottom: 0.5rem;">REACH_CYCLE: {{ order.reach_day }}
+                    </p>
+                    <p style="font-size: 0.9rem; color: #cbd5e1; font-style: italic;">"{{ order.admin_description }}"
+                    </p>
+                    {% elif order.status == 'Declined' %}
+                    <h4
+                        style="color: #ef4444; font-family: var(--font-cyber); font-size: 0.8rem; margin-bottom: 1rem; letter-spacing: 1px;">
+                        <i class="fas fa-info-circle"></i> ABORT_LOG</h4>
+                    <p style="font-size: 0.9rem; color: #cbd5e1; font-style: italic;">"{{ order.admin_description }}"
+                    </p>
+                    <p
+                        style="font-size: 0.7rem; margin-top: 1rem; color: #ef4444; text-transform: uppercase; font-weight: 900;">
+                        SIGNAL_TERMINATED: SYSTEM_OVERRIDE</p>
+                    {% else %}
+                    <div style="text-align: center; padding: 1rem;">
+                        <div class="glitch-text" data-text="SYNCING..."
+                            style="font-family: var(--font-cyber); font-size: 0.9rem; color: var(--accent-color);">
+                            SYNCING...</div>
+                        <p style="color: #64748b; font-size: 0.7rem; margin-top: 1rem; font-family: var(--font-cyber);">
+                            AWAITING_ADMIN_AUTH</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div
+        style="text-align: center; padding: 6rem 2rem; background: var(--card-bg); border: 1px solid rgba(252, 238, 10, 0.2); clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);">
+        <i class="fas fa-box-open" style="font-size: 4rem; color: #1e293b; margin-bottom: 2rem;"></i>
+        <h3 style="font-family: var(--font-cyber); text-transform: uppercase; letter-spacing: 2px;">LOG_EMPTY:
+            NO_DEPLOYS_FOUND</h3>
+        <a href="{{ url_for('shop') }}" class="btn-cyber" style="margin-top: 2rem;">BROWSE ARSENAL</a>
+    </div>
+    {% endif %}
+
+    <div style="text-align: center; margin-top: 4rem;">
+        <a href="{{ url_for('account') }}" class="btn-cyber-outline">BACK TO UPLINK</a>
+    </div>
+</div>
+{% endblock %}

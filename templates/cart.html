@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 900px; margin: 0 auto; margin-top: 4rem;">
+    <h1
+        style="font-family: var(--font-cyber); margin-bottom: 2rem; color: var(--accent-color); text-transform: uppercase; letter-spacing: 5px;">
+        THE LOADOUT</h1>
+
+    {% if items %}
+    <div
+        style="background: var(--card-bg); border-radius: 0; overflow: hidden; border: 1px solid var(--accent-color); clip-path: polygon(2% 0, 100% 0, 100% 98%, 98% 100%, 0 100%, 0 2%);">
+        {% for item in items %}
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; padding: 2rem; border-bottom: 1px solid rgba(252, 238, 10, 0.1);">
+            <div style="display: flex; align-items: center; gap: 2rem;">
+                <div style="width: 100px; height: 100px; border: 1px solid rgba(252, 238, 10, 0.3); overflow: hidden;">
+                    <img src="{{ url_for('static', filename='uploads/' + item.product.image_file) }}"
+                        alt="{{ item.product.name }}"
+                        style="width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.5);">
+                </div>
+                <div>
+                    <h3
+                        style="font-family: var(--font-cyber); font-size: 1.2rem; margin-bottom: 0.5rem; text-transform: uppercase;">
+                        {{ item.product.name }}</h3>
+                    <p
+                        style="color: var(--accent-color); font-family: var(--font-cyber); font-size: 1.1rem; font-weight: 800;">
+                        ${{ item.product.price }}</p>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 3rem;">
+                <div class="quantity-controls"
+                    style="display: flex; align-items: center; gap: 0.8rem; background: rgba(0,0,0,0.8); padding: 0.5rem; border: 1px solid rgba(252, 238, 10, 0.4); position: relative;">
+                    <a href="{{ url_for('update_cart', item_id=item.id, action='decrease') }}" class="btn-cyber-outline"
+                        style="padding: 0.5rem 1rem; min-width: 40px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-minus"></i>
+                    </a>
+                    <span
+                        style="font-family: var(--font-cyber); font-weight: 800; min-width: 30px; text-align: center; color: white;">{{
+                        item.quantity }}</span>
+                    <a href="{{ url_for('update_cart', item_id=item.id, action='increase') }}" class="btn-cyber-outline"
+                        style="padding: 0.5rem 1rem; min-width: 40px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-plus"></i>
+                    </a>
+                </div>
+                <div style="text-align: right; min-width: 100px;">
+                    <span
+                        style="display: block; font-family: var(--font-cyber); font-weight: 800; color: var(--accent-color); font-size: 1.3rem;">${{
+                        item.product.price * item.quantity }}</span>
+                </div>
+                <a href="{{ url_for('remove_from_cart', item_id=item.id) }}" class="btn-cyber-danger"
+                    style="padding: 0.8rem 1.2rem;" onclick="return confirm('Eject item from loadout?')">
+                    <i class="fas fa-trash-alt"></i>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+
+        <div
+            style="padding: 2rem; background: rgba(0, 0, 0, 0.9); display: flex; justify-content: space-between; align-items: center; border-top: 2px solid var(--accent-color); border-bottom: 2px solid var(--accent-color); margin: 1rem 0;">
+            <span style="font-family: var(--font-cyber); font-size: 1.2rem; letter-spacing: 2px;">TOTAL CREDITS</span>
+            <span
+                style="font-family: var(--font-cyber); font-size: 2rem; font-weight: 900; color: var(--accent-color); text-shadow: var(--neon-glow);">${{
+                total }}</span>
+        </div>
+
+        <div style="padding: 2rem; text-align: right;">
+            <a href="{{ url_for('checkout') }}" class="btn-cyber"
+                style="font-size: 1.4rem; padding: 1.2rem 3rem;">PROCEED TO CHECKOUT</a>
+        </div>
+    </div>
+    {% else %}
+    <div
+        style="text-align: center; padding: 6rem 2rem; background: var(--card-bg); border: 1px solid rgba(252, 238, 10, 0.2); clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);">
+        <i class="fas fa-shopping-cart" style="font-size: 4rem; color: #1e293b; margin-bottom: 2rem;"></i>
+        <h3
+            style="font-family: var(--font-cyber); text-transform: uppercase; margin-bottom: 1.5rem; letter-spacing: 2px;">
+            Loadout Is Empty</h3>
+        <a href="{{ url_for('shop') }}" class="cta-btn">BROWSE Clothes</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

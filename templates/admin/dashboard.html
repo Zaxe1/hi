@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="admin-dashboard" style="margin-top: 2rem;">
+    <h1 style="margin-bottom: 2rem; border-bottom: 1px solid #334155; padding-bottom: 1rem;">Admin Dashboard</h1>
+
+    <div class="dashboard-cards"
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+        <div class="card"
+            style="background: var(--card-bg); padding: 2rem; border-radius: 0; border: 1px solid rgba(252, 238, 10, 0.2); clip-path: polygon(0 0, 100% 0, 100% 90%, 90% 100%, 0 100%);">
+            <h3 style="font-family: var(--font-cyber); text-transform: uppercase; margin-bottom: 1rem;">Add New Product
+            </h3>
+            <p style="color: #94a3b8; margin: 1rem 0;">Upload new items to the store.</p>
+            <a href="{{ url_for('add_product') }}" class="btn-cyber">Go to Add Product</a>
+        </div>
+
+        <div class="card"
+            style="background: var(--card-bg); padding: 2rem; border-radius: 0; border: 1px solid rgba(252, 238, 10, 0.2); clip-path: polygon(0 0, 100% 0, 100% 90%, 90% 100%, 0 100%);">
+            <h3 style="font-family: var(--font-cyber); text-transform: uppercase; margin-bottom: 1rem;">User Management
+            </h3>
+            <p style="color: #94a3b8; margin: 1rem 0;">Ban or delete users.</p>
+            <a href="{{ url_for('admin_users') }}" class="btn-cyber">Manage Users</a>
+        </div>
+
+        <div class="card"
+            style="background: var(--card-bg); padding: 2rem; border-radius: 0; border: 1px solid rgba(252, 238, 10, 0.2); clip-path: polygon(0 0, 100% 0, 100% 90%, 90% 100%, 0 100%);">
+            <h3 style="font-family: var(--font-cyber); text-transform: uppercase; margin-bottom: 1rem;">Comments</h3>
+            <p style="color: #94a3b8; margin: 1rem 0;">View customer feedback.</p>
+            <a href="{{ url_for('admin_comments') }}" class="btn-cyber">View Comments</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

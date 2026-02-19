@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Section 1: Hero -->
+<section class="hero-content">
+    <div class="video-container" style="background: #000;">
+        <div
+            style="position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(45deg, rgba(0,0,0,0.9), rgba(252, 238, 10, 0.05)); z-index: 1;">
+        </div>
+    </div>
+    <div style="z-index: 10; padding: 0 20px;">
+        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="GANG WITH US"
+            style="width: 150px; border: 2px solid var(--accent-color); margin-bottom: 2rem; box-shadow: var(--neon-glow);">
+        <h1 class="glitch-text" data-text="GANG WITH US">GANG WITH US</h1>
+        <p>REDEFINING STREETWEAR CULTURE.</p>
+        <a href="{{ url_for('shop') }}" class="cta-btn">ENTER THE Login</a>
+    </div>
+</section>
+
+<!-- Section 2: Manifesto -->
+<section class="home-section" style="background: rgba(10, 10, 10, 1);">
+    <span class="section-tag">// OUR MANIFESTO</span>
+    <h2 class="section-title">F*CK COCAINE,<br>LET'S GET HIGH ON<br><span
+            style="color: var(--accent-color);">FASHION.</span></h2>
+    <p class="section-content">
+        We don't just sell clothes. We provide the equipment for your digital rebellion.
+        "Gang with us" is more than a brand; it's a movement for those who live on the edge of reality and the
+        metaverse.
+    </p>
+    <div style="margin-top: 4rem; display: flex; gap: 2rem;">
+        <div style="border-left: 1px solid var(--accent-color); padding-left: 1.5rem;">
+            <p style="font-family: var(--font-cyber); font-size: 2rem; color: var(--accent-color);">420+</p>
+            <p style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px;">Designs Released</p>
+        </div>
+        <div style="border-left: 1px solid var(--accent-color); padding-left: 1.5rem;">
+            <p style="font-family: var(--font-cyber); font-size: 2rem; color: var(--accent-color); font-weight: 700;">
+                LIVE</p>
+            <p style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px;">In The Shadows</p>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3: Featured Tech -->
+<section class="home-section" style="background: #000;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+        <div>
+            <span class="section-tag">// TECH SPECS</span>
+            <h2 class="section-title">ENGINEERED<br>FOR THE<br>STREETS</h2>
+            <p class="section-content">
+                Every stitch is a line of code. Our fabrics are sourced from the future, designed to withstand the heat
+                of the nocturnal grind. Premium materials meet aggressive silhouettes.
+            </p>
+            <ul style="margin-top: 2rem; list-style: none; padding: 0;">
+                <li style="margin-bottom: 1rem;"><i class="fas fa-microchip" style="color: var(--accent-color);"></i>
+                    Reinforced Cyber-Seams</li>
+                <li style="margin-bottom: 1rem;"><i class="fas fa-radiation" style="color: var(--accent-color);"></i> UV
+                    Responsive Patterns</li>
+                <li style="margin-bottom: 1rem;"><i class="fas fa-shield-alt" style="color: var(--accent-color);"></i>
+                    Weather-Resistant Tech</li>
+            </ul>
+        </div>
+        <div class="glitch-image">
+            <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Product Teaser"
+                style="width: 100%; height: auto; display: block; filter: grayscale(1) contrast(1.2);">
+        </div>
+    </div>
+</section>
+
+<!-- Section 4: Join The Gang -->
+<section class="home-section"
+    style="text-align: center; align-items: center; border-bottom: none; background: linear-gradient(0deg, #000, rgba(252, 238, 10, 0.05));">
+    <h2 class="section-title" style="font-size: 5rem;">READY TO JOIN?</h2>
+    <p class="section-content" style="margin-bottom: 3rem;">Don't watch from the sidelines. Be part of the legacy.</p>
+    <div style="display: flex; gap: 2rem;">
+        <a href="{{ url_for('signup') }}" class="cta-btn"
+            style="background: var(--secondary-accent); border: none;">Sign Up</a>
+        <a href="{{ url_for('shop') }}" class="cta-btn">SHOP COLLECTION</a>
+    </div>
+</section>
+
+<style>
+    .glitch-text {
+        position: relative;
+    }
+
+    .glitch-text::before,
+    .glitch-text::after {
+        content: attr(data-text);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.8;
+    }
+
+    .glitch-text::before {
+        color: var(--secondary-accent);
+        z-index: -1;
+        animation: glitch-anim 0.4s infinite;
+    }
+
+    .glitch-text::after {
+        color: var(--danger-color);
+        z-index: -2;
+        animation: glitch-anim 0.3s infinite reverse;
+    }
+
+    @keyframes glitch-anim {
+        0% {
+            transform: translate(0);
+        }
+
+        20% {
+            transform: translate(-2px, 2px);
+        }
+
+        40% {
+            transform: translate(-2px, -2px);
+        }
+
+        60% {
+            transform: translate(2px, 2px);
+        }
+
+        80% {
+            transform: translate(2px, -2px);
+        }
+
+        100% {
+            transform: translate(0);
+        }
+    }
+</style>
+{% endblock %}

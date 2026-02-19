@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="margin-top: 4rem;">
+    <h1
+        style="font-family: var(--font-cyber); margin-bottom: 2rem; color: var(--accent-color); text-transform: uppercase;">
+        Feedback Intelligence</h1>
+
+    <div style="display: grid; gap: 1.5rem;">
+        {% for comment in comments %}
+        <div
+            style="background: var(--card-bg); padding: 1.5rem; border: 1px solid rgba(252, 238, 10, 0.2); clip-path: polygon(0 0, 100% 0, 100% 90%, 98% 100%, 0 100%);">
+            <div
+                style="display: flex; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid rgba(252, 238, 10, 0.1); padding-bottom: 0.5rem;">
+                <h4 style="color: var(--accent-color); font-family: var(--font-cyber); text-transform: uppercase;">{{
+                    comment.user.username }}</h4>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <small style="color: #94a3b8; font-family: var(--font-cyber); font-size: 0.7rem;">TIMESTAMP: {{
+                        comment.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                    <form action="{{ url_for('delete_comment', comment_id=comment.id) }}" method="POST"
+                        onsubmit="return confirm('Erase intelligence record?');" style="display: inline;">
+                        <button type="submit" class="btn-cyber-danger"
+                            style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <p style="color: #cbd5e1; line-height: 1.6;">{{ comment.content }}</p>
+        </div>
+        {% else %}
+        <p style="text-align: center; color: #64748b; font-family: var(--font-cyber);">SIGNAL_LOST: NO_FEEDBACK_DETECTED
+        </p>
+        {% endfor %}
+    </div>
+
+    <div style="text-align: center; margin-top: 3rem;">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn-cyber-outline">RETURN TO CORE DASHBOARD</a>
+    </div>
+</div>
+{% endblock %}

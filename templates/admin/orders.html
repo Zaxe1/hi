@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 1000px; margin: 0 auto; margin-top: 2rem;">
+    <h1 style="margin-bottom: 2rem; border-bottom: 1px solid #334155; padding-bottom: 1rem;">Checkout Management</h1>
+
+    <div style="margin-bottom: 2rem; display: flex; flex-wrap: wrap; gap: 1rem;">
+        <a href="{{ url_for('admin_orders') }}"
+            style="padding: 0.5rem 1.5rem; border-radius: 50px; background: {{ 'var(--accent-color)' if not current_filter else 'rgba(15, 23, 42, 0.8)' }}; color: {{ 'var(--primary-color)' if not current_filter else 'white' }}; font-weight: 600; text-decoration: none; border: 1px solid var(--accent-color); transition: all 0.3s; font-size: 0.9rem;">
+            All Orders
+        </a>
+        <a href="{{ url_for('admin_orders', status='Pending') }}"
+            style="padding: 0.5rem 1.5rem; border-radius: 50px; background: {{ 'var(--accent-color)' if current_filter == 'Pending' else 'rgba(15, 23, 42, 0.8)' }}; color: {{ 'var(--primary-color)' if current_filter == 'Pending' else 'white' }}; font-weight: 600; text-decoration: none; border: 1px solid var(--accent-color); transition: all 0.3s; font-size: 0.9rem;">
+            Pending
+        </a>
+        <a href="{{ url_for('admin_orders', status='Accepted') }}"
+            style="padding: 0.5rem 1.5rem; border-radius: 50px; background: {{ 'var(--accent-color)' if current_filter == 'Accepted' else 'rgba(15, 23, 42, 0.8)' }}; color: {{ 'var(--primary-color)' if current_filter == 'Accepted' else 'white' }}; font-weight: 600; text-decoration: none; border: 1px solid var(--accent-color); transition: all 0.3s; font-size: 0.9rem;">
+            Accepted
+        </a>
+        <a href="{{ url_for('admin_orders', status='Declined') }}"
+            style="padding: 0.5rem 1.5rem; border-radius: 50px; background: {{ 'var(--accent-color)' if current_filter == 'Declined' else 'rgba(15, 23, 42, 0.8)' }}; color: {{ 'var(--primary-color)' if current_filter == 'Declined' else 'white' }}; font-weight: 600; text-decoration: none; border: 1px solid var(--accent-color); transition: all 0.3s; font-size: 0.9rem;">
+            Declined
+        </a>
+    </div>
+
+    {% if orders %}
+    <div style="background: var(--card-bg); border-radius: 12px; border: var(--glass-border); overflow: hidden;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead style="background: rgba(15, 23, 42, 0.8);">
+                <tr>
+                    <th style="padding: 1.2rem;">Order ID</th>
+                    <th style="padding: 1.2rem;">Customer</th>
+                    <th style="padding: 1.2rem;">Total</th>
+                    <th style="padding: 1.2rem;">Status</th>
+                    <th style="padding: 1.2rem;">Date</th>
+                    <th style="padding: 1.2rem;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05); transition: background 0.2s;"
+                    onmouseover="this.style.background='rgba(56, 189, 248, 0.05)'"
+                    onmouseout="this.style.background='transparent'">
+                    <td style="padding: 1rem 1.2rem; color: #94a3b8;">#{{ order.id }}</td>
+                    <td style="padding: 1rem 1.2rem;">
+                        <div style="font-weight: 600;">{{ order.real_name }}</div>
+                        <div style="font-size: 0.8rem; color: #94a3b8;">{{ order.phone }}</div>
+                    </td>
+                    <td style="padding: 1rem 1.2rem; color: var(--accent-color); font-weight: 600;">${{
+                        order.total_price }}</td>
+                    <td style="padding: 1rem 1.2rem;">
+                        {% if order.status == 'Pending' %}
+                        <span style="color: #f59e0b; font-size: 0.85rem; font-weight: 600;"><i class="fas fa-clock"></i>
+                            Pending</span>
+                        {% elif order.status == 'Accepted' %}
+                        <span style="color: #22c55e; font-size: 0.85rem; font-weight: 600;"><i class="fas fa-check"></i>
+                            Accepted</span>
+                        {% elif order.status == 'Declined' %}
+                        <span style="color: #ef4444; font-size: 0.85rem; font-weight: 600;"><i class="fas fa-times"></i>
+                            Declined</span>
+                        {% endif %}
+                    </td>
+                    <td style="padding: 1rem 1.2rem; font-size: 0.85rem; color: #94a3b8;">{{
+                        order.created_at.strftime('%Y-%m-%d') }}</td>
+                    <td style="padding: 1rem 1.2rem; display: flex; gap: 0.5rem;">
+                        <a href="{{ url_for('manage_order', order_id=order.id) }}"
+                            style="display: inline-flex; align-items: center; gap: 0.3rem; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--accent-color); color: var(--accent-color); padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.85rem; text-decoration: none; transition: all 0.3s;"
+                            onmouseover="this.style.background='var(--accent-color)'; this.style.color='var(--primary-color)'"
+                            onmouseout="this.style.background='rgba(56, 189, 248, 0.1)'; this.style.color='var(--accent-color)'">
+                            <i class="fas fa-tasks"></i> Manage
+                        </a>
+                        <form action="{{ url_for('delete_order', order_id=order.id) }}" method="POST"
+                            onsubmit="return confirm('Permanently delete this order?');" style="display: inline;">
+                            <button type="submit"
+                                style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #ef4444; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.85rem; cursor: pointer; transition: all 0.3s;"
+                                onmouseover="this.style.background='#ef4444'; this.style.color='white'"
+                                onmouseout="this.style.background='rgba(239, 68, 68, 0.1)'; this.style.color='#ef4444'">
+                                <i class="fas fa-trash-alt"></i> Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div
+        style="text-align: center; padding: 5rem; background: var(--card-bg); border-radius: 12px; border: var(--glass-border);">
+        <i class="fas fa-receipt" style="font-size: 3rem; color: #334155; margin-bottom: 1rem;"></i>
+        <h3>No checkout requests found.</h3>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

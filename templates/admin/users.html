@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="margin-top: 4rem;">
+    <h1
+        style="font-family: var(--font-cyber); margin-bottom: 2rem; color: var(--accent-color); text-transform: uppercase;">
+        User Intelligence</h1>
+
+    <div style="overflow-x: auto;">
+        <table
+            style="width: 100%; border-collapse: collapse; min-width: 600px; background: var(--card-bg); border: 1px solid rgba(252, 238, 10, 0.2);">
+            <thead>
+                <tr
+                    style="background: rgba(0, 0, 0, 0.9); text-align: left; border-bottom: 2px solid var(--accent-color);">
+                    <th style="padding: 1.5rem; font-family: var(--font-cyber);">UUID</th>
+                    <th style="padding: 1.5rem; font-family: var(--font-cyber);">ALIAS</th>
+                    <th style="padding: 1.5rem; font-family: var(--font-cyber);">SIGNAL</th>
+                    <th style="padding: 1.5rem; font-family: var(--font-cyber);">LEVEL</th>
+                    <th style="padding: 1.5rem; font-family: var(--font-cyber);">STATUS</th>
+                    <th style="padding: 1.5rem; font-family: var(--font-cyber);">ACTIONS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr style="border-bottom: 1px solid rgba(252, 238, 10, 0.1); background: rgba(10, 10, 10, 0.5);">
+                    <td style="padding: 1.5rem;">{{ user.id }}</td>
+                    <td style="padding: 1.5rem; font-weight: 700;">{{ user.username }}</td>
+                    <td style="padding: 1.5rem; color: #94a3b8;">{{ user.email }}</td>
+                    <td style="padding: 1.5rem;">{{ 'ADMIN' if user.is_admin else 'USER' }}</td>
+                    <td style="padding: 1.5rem;">
+                        <span
+                            style="font-family: var(--font-cyber); font-size: 0.8rem; padding: 0.3rem 0.8rem; border: 1px solid {{ '#ff003c' if user.is_banned else '#fcee0a' }}; color: {{ '#ff003c' if user.is_banned else '#fcee0a' }};">
+                            {{ 'BANNED' if user.is_banned else 'ACTIVE' }}
+                        </span>
+                    </td>
+                    <td style="padding: 1.5rem; display: flex; gap: 0.5rem;">
+                        {% if not user.is_admin %}
+                        <a href="{{ url_for('ban_user', user_id=user.id) }}" class="btn-cyber"
+                            style="padding: 0.5rem 1rem; font-size: 0.7rem; background: {{ '#fcee0a' if user.is_banned else '#ff8800' }}; min-width: 80px;">
+                            {{ 'UNBAN' if user.is_banned else 'BAN' }}
+                        </a>
+                        <a href="{{ url_for('delete_user', user_id=user.id) }}" class="btn-cyber-danger"
+                            onclick="return confirm('Terminate user access?');"
+                            style="padding: 0.5rem 1rem; font-size: 0.7rem;">DELETE</a>
+                        {% else %}
+                        <span
+                            style="color: #64748b; font-size: 0.8rem; font-family: var(--font-cyber);">AUTH_LVL_MAX</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div style="text-align: center; margin-top: 3rem;">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn-cyber-outline">BACK TO CORE DASHBOARD</a>
+    </div>
+</div>
+{% endblock %}

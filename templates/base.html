@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GANG WITH US</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <a href="{{ url_for('home') }}" style="display: flex; align-items: center; gap: 0.8rem;">
+                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Logo"
+                    style="height: 40px; width: auto; border: 1px solid var(--accent-color);">
+                <span style="font-family: var(--font-cyber); font-weight: 900; letter-spacing: 3px;">GANG WITH US</span>
+            </a>
+        </div>
+        <ul class="nav-links">
+            {% if current_user.is_authenticated %}
+            {% if current_user.is_admin %}
+            <li><a href="{{ url_for('admin_dashboard') }}">Home (Admin)</a></li>
+            <li><a href="{{ url_for('shop') }}">New Clothes</a></li>
+            <li><a href="{{ url_for('admin_orders') }}">Checkout Management</a></li>
+            <li><a href="{{ url_for('add_product') }}">Add New Clothes</a></li>
+            <li><a href="{{ url_for('admin_comments') }}">Comments</a></li>
+            <li><a href="{{ url_for('admin_users') }}">Admin Management</a></li>
+            <li><a href="{{ url_for('account') }}">My Account</a></li>
+            <li><a href="{{ url_for('logout') }}" class="btn-logout">Logout</a></li>
+            {% else %}
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('shop') }}">New Clothes</a></li>
+            <li><a href="{{ url_for('cart') }}">Cart</a></li>
+            <li><a href="{{ url_for('user_orders') }}">My Orders</a></li>
+            <li><a href="{{ url_for('feedback') }}">Feedback</a></li>
+            <li><a href="{{ url_for('about') }}">About Us</a></li>
+            <li><a href="{{ url_for('account') }}">My Account</a></li>
+            <li><a href="{{ url_for('logout') }}" class="btn-logout">Logout</a></li>
+            {% endif %}
+            {% else %}
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About Us</a></li>
+            <li><a href="{{ url_for('login') }}">Login</a></li>
+            <li><a href="{{ url_for('signup') }}" class="btn-signup">Sign Up</a></li>
+            {% endif %}
+        </ul>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-messages">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container" style="max-width: 700px;">
+    <h2>Secure Checkout</h2>
+    <div
+        style="margin-bottom: 2rem; padding: 1rem; background: rgba(56, 189, 248, 0.1); border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.2);">
+        <h3 style="font-size: 1rem; margin-bottom: 0.5rem; color: var(--accent-color);">Order Summary</h3>
+        <ul style="list-style: none; padding: 0;">
+            {% for item in items %}
+            <li style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.3rem;">
+                <span>{{ item.product.name }} (x{{ item.quantity }})</span>
+                <span>${{ item.product.price * item.quantity }}</span>
+            </li>
+            {% endfor %}
+            <li
+                style="display: flex; justify-content: space-between; font-weight: 700; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 0.5rem; padding-top: 0.5rem; font-size: 1.1rem;">
+                <span>Total Amount:</span>
+                <span style="color: var(--accent-color);">${{ total }}</span>
+            </li>
+        </ul>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="real_name">Full Real Name</label>
+            <input type="text" name="real_name" id="real_name" class="form-control" required
+                placeholder="Enter your full legal name">
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="text" name="phone" id="phone" class="form-control" required placeholder="09xxxxxxxxx">
+        </div>
+
+        <div class="form-group">
+            <label for="address">Shipping Address</label>
+            <textarea name="address" id="address" class="form-control" rows="3" required
+                placeholder="Street, City, State..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="transfer_image">Payment Transfer Screenshot</label>
+            <input type="file" name="transfer_image" id="transfer_image" class="form-control" required accept="image/*"
+                style="padding: 0.5rem;">
+            <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 0.3rem;">Please upload a screenshot of your bank
+                transfer.</p>
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-top: 1rem; border-radius: 50px; padding: 1rem;">FINISH
+            CHECKOUT & PLACE ORDER</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Account Management</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" name="username" class="form-control" id="username" value="{{ current_user.username }}"
+                required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email (Cannot be changed)</label>
+            <input type="email" class="form-control" value="{{ current_user.email }}" disabled
+                style="opacity: 0.7; cursor: not-allowed;">
+        </div>
+        <div class="form-group">
+            <label for="password">New Password (leave blank to keep current)</label>
+            <input type="password" name="password" class="form-control" id="password" placeholder="********">
+        </div>
+        <button type="submit" class="btn-primary">Update Details</button>
+    </form>
+</div>
+{% endblock %}
